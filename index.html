@@ -4,10 +4,30 @@
 <meta name="google-site-verification" content="KpOXFZsRp7DyWw_58glX1jwvZQLZzW7eeiXeEUUI8pA" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  /* Festive look is on from 1 Dec to 7 Jan, then the site returns to normal by itself.
+     To preview: add ?festive=1 (on) or ?festive=0 (off) to the web address. */
+  (function(){
+    try{
+      var d = new Date(), m = d.getMonth(), day = d.getDate();
+      var on = (m === 11) || (m === 0 && day <= 7);
+      var q = new URLSearchParams(location.search).get("festive");
+      if(q === "1") on = true;
+      if(q === "0") on = false;
+      if(on) document.documentElement.classList.add("festive");
+    }catch(e){}
+  })();
+</script>
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>Offal Procurement Network Limited | Kisumu Town</title>
 <meta property="og:site_name" content="Offal Procurement Network Limited">
 <meta name="description" content="Offal Procurement Network Limited — fresh beef, liver and matumbo in Kisumu Town at unbeatable wholesale and retail prices.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Offal Procurement Network Limited | Kisumu Town">
+<meta property="og:description" content="Fresh beef, liver and matumbo in Kisumu Town at unbeatable wholesale and retail prices. Order on WhatsApp.">
+<meta property="og:locale" content="en_KE">
+<meta name="theme-color" content="#1B1815">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Offal Procurement Network Limited", "description": "Supplier of fresh beef, liver and matumbo to homes, kiosks and traders in Kisumu Town, Kenya, with retail, wholesale and bulk (Mega) pricing.", "url": "https://manatee-spec.github.io/Offal-network-/", "telephone": "+254720600635", "address": {"@type": "PostalAddress", "addressLocality": "Kisumu", "addressCountry": "KE"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Baringo County"}, {"@type": "AdministrativeArea", "name": "Kakamega County"}, {"@type": "AdministrativeArea", "name": "Vihiga County"}, {"@type": "AdministrativeArea", "name": "Busia County"}, {"@type": "AdministrativeArea", "name": "Siaya County"}, {"@type": "AdministrativeArea", "name": "Kisumu County"}, {"@type": "AdministrativeArea", "name": "Homa Bay County"}, {"@type": "AdministrativeArea", "name": "Migori County"}, {"@type": "AdministrativeArea", "name": "Kisii County"}, {"@type": "AdministrativeArea", "name": "Nyamira County"}, {"@type": "AdministrativeArea", "name": "Nairobi City County"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -378,10 +398,174 @@
   .foot-tag{font-size:12.5px; margin-top:4px; font-family:'JetBrains Mono', monospace; color:var(--mustard);}
   footer .fine{font-size:12.5px; margin-top:26px; border-top:1px solid var(--line-dark); padding-top:20px; text-align:center;}
 
+  /* ---------- Festive layer (shown only while html has the "festive" class) ---------- */
+  :root{
+    --holly:#1E5B3A;
+    --holly-deep:#123824;
+    --tinsel:#E8B04A;
+  }
+  html:not(.festive) .festive-only{display:none;}
+  html.festive .regular-only{display:none;}
+
+  .festive-strip{
+    background:var(--holly-deep); color:var(--bone);
+    text-align:center; font-size:13px; line-height:1.45; padding:8px 24px;
+    border-bottom:1px solid rgba(232,176,74,0.35);
+  }
+  .festive-strip b{color:var(--tinsel); font-weight:600;}
+
+  .lights{height:20px; position:relative; overflow:hidden;}
+  .lights::before, .lights::after{
+    content:""; position:absolute; inset:0;
+    background-repeat:repeat-x; background-size:90px 20px; background-position:0 0;
+  }
+  .lights::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'90'%20height%3D'20'%20viewBox%3D'0%200%2090%2020'%3E%3Cpath%20d%3D'M0%202%20Q45%2014%2090%202'%20fill%3D'none'%20stroke%3D'rgba%28241%2C230%2C211%2C0.35%29'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'11'%20y1%3D'4.6'%20x2%3D'11'%20y2%3D'7.1'%20stroke%3D'%238a7c6c'%20stroke-width%3D'1.2'%2F%3E%3Ccircle%20cx%3D'11'%20cy%3D'10.1'%20r%3D'6'%20fill%3D'%23E4553E'%20fill-opacity%3D'0.2'%2F%3E%3Ccircle%20cx%3D'11'%20cy%3D'10.1'%20r%3D'2.8'%20fill%3D'%23E4553E'%2F%3E%3Cline%20x1%3D'56'%20y1%3D'7.6'%20x2%3D'56'%20y2%3D'10.1'%20stroke%3D'%238a7c6c'%20stroke-width%3D'1.2'%2F%3E%3Ccircle%20cx%3D'56'%20cy%3D'13.1'%20r%3D'6'%20fill%3D'%23F2C14E'%20fill-opacity%3D'0.2'%2F%3E%3Ccircle%20cx%3D'56'%20cy%3D'13.1'%20r%3D'2.8'%20fill%3D'%23F2C14E'%2F%3E%3C%2Fsvg%3E"); animation:twinkleA 2.8s ease-in-out infinite;}
+  .lights::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'90'%20height%3D'20'%20viewBox%3D'0%200%2090%2020'%3E%3Cpath%20d%3D'M0%202%20Q45%2014%2090%202'%20fill%3D'none'%20stroke%3D'rgba%28241%2C230%2C211%2C0.35%29'%20stroke-width%3D'1'%2F%3E%3Cline%20x1%3D'34'%20y1%3D'7.6'%20x2%3D'34'%20y2%3D'10.1'%20stroke%3D'%238a7c6c'%20stroke-width%3D'1.2'%2F%3E%3Ccircle%20cx%3D'34'%20cy%3D'13.1'%20r%3D'6'%20fill%3D'%2352B788'%20fill-opacity%3D'0.2'%2F%3E%3Ccircle%20cx%3D'34'%20cy%3D'13.1'%20r%3D'2.8'%20fill%3D'%2352B788'%2F%3E%3Cline%20x1%3D'79'%20y1%3D'4.6'%20x2%3D'79'%20y2%3D'7.1'%20stroke%3D'%238a7c6c'%20stroke-width%3D'1.2'%2F%3E%3Ccircle%20cx%3D'79'%20cy%3D'10.1'%20r%3D'6'%20fill%3D'%23F6E7C8'%20fill-opacity%3D'0.2'%2F%3E%3Ccircle%20cx%3D'79'%20cy%3D'10.1'%20r%3D'2.8'%20fill%3D'%23F6E7C8'%2F%3E%3C%2Fsvg%3E"); animation:twinkleB 2.8s ease-in-out infinite;}
+  @keyframes twinkleA{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+  @keyframes twinkleB{0%,100%{opacity:0.3;} 50%{opacity:1;}}
+
+  html.festive .hero::before{
+    background-image:
+      radial-gradient(ellipse at 90% 0%, rgba(30,91,58,0.50), transparent 55%),
+      radial-gradient(ellipse at 0% 100%, rgba(198,138,46,0.14), transparent 50%),
+      repeating-linear-gradient(115deg, rgba(241,230,211,0.025) 0px, rgba(241,230,211,0.025) 1px, transparent 1px, transparent 64px);
+  }
+
+  .countdown{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(30,91,58,0.55); border:1px solid rgba(232,176,74,0.5);
+    color:var(--bone); border-radius:999px; padding:6px 14px 6px 10px;
+    font-family:'JetBrains Mono', monospace; font-size:12px; letter-spacing:0.04em;
+    margin-bottom:18px;
+    opacity:0; animation:riseIn 0.7s 0.05s forwards ease-out;
+  }
+  .countdown[hidden]{display:none;}
+  .countdown .n{color:var(--tinsel); font-weight:700;}
+
+  .season{background:var(--bone);}
+  .season .section-head .tag{color:var(--holly);}
+  .season .section-head h2{text-wrap:balance;}
+  .fest-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media (max-width:860px){ .fest-grid{grid-template-columns:1fr;} }
+  .fest-card{
+    background:var(--offwhite); border:1px solid var(--line); border-top:4px solid var(--holly);
+    border-radius:3px; padding:24px 22px 22px;
+  }
+  .fest-card:nth-child(2){border-top-color:var(--oxblood);}
+  .fest-card:nth-child(3){border-top-color:var(--mustard);}
+  .fest-card .kicker{
+    font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.1em; color:var(--oxblood);
+  }
+  .fest-card h3{font-size:21px; margin-top:8px;}
+  .fest-card p{font-size:14px; color:#5c4f42; line-height:1.55; margin-top:10px;}
+  .fest-card .fest-price{
+    margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    font-family:'JetBrains Mono', monospace; font-size:12.5px; line-height:1.6; color:var(--ink);
+  }
+  .fest-cta{margin-top:32px; display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px;}
+  .fest-cta p{margin:0; font-size:14px; color:#5c4f42; max-width:52ch; line-height:1.55;}
+  .btn-holly{
+    background:var(--holly); color:var(--bone); text-decoration:none;
+    padding:14px 26px; border-radius:2px; font-weight:600; font-size:14.5px;
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-holly:hover{transform:translateY(-2px); background:#27724a;}
+
+  .foot-greeting{
+    margin-top:26px; text-align:center; color:var(--bone);
+    font-family:'Fraunces', serif; font-size:16px; line-height:1.5;
+  }
+  .foot-greeting .fy{color:var(--tinsel);}
+
+  /* ---------- Anchors clear the sticky header ---------- */
+  html{scroll-padding-top:104px;}
+
+  /* ---------- Phone menu + bottom action bar ---------- */
+  .menu-toggle{
+    width:44px; height:44px; padding:0; align-items:center; justify-content:center;
+    border:1px solid var(--line-dark); border-radius:3px;
+  }
+  .bars, .bars::before, .bars::after{
+    display:block; width:20px; height:2px; background:currentColor; border-radius:1px;
+    transition:transform 0.2s ease, top 0.2s ease, background 0.2s ease;
+  }
+  .bars{position:relative;}
+  .bars::before, .bars::after{content:""; position:absolute; left:0;}
+  .bars::before{top:-6px;}
+  .bars::after{top:6px;}
+  .menu-toggle[aria-expanded="true"] .bars{background:transparent;}
+  .menu-toggle[aria-expanded="true"] .bars::before{top:0; transform:rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] .bars::after{top:0; transform:rotate(-45deg);}
+
+  .mobile-menu{display:none; border-top:1px solid var(--line-dark); background:var(--charcoal-2);}
+  .mobile-menu.open{display:block;}
+  .mobile-menu .m-link{
+    display:block; padding:14px 24px; color:var(--bone); text-decoration:none; font-size:15px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .mobile-menu .m-link:active{background:rgba(241,230,211,0.06);}
+  .mobile-menu .m-actions{display:flex; gap:10px; padding:14px 24px 16px;}
+  .mobile-menu .m-actions a{
+    flex:1; text-align:center; padding:12px 8px; border-radius:2px; font-weight:600; font-size:14px; text-decoration:none;
+  }
+  .m-call{background:var(--mustard); color:var(--charcoal);}
+  .m-wa{background:#25D366; color:#06280f;}
+
+  .action-bar{display:none;}
+  @media (max-width:820px){
+    .menu-toggle{display:flex;}
+    .action-bar{
+      display:flex; gap:10px; position:fixed; left:0; right:0; bottom:0; z-index:60;
+      padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(27,24,20,0.97); border-top:1px solid var(--line-dark);
+    }
+    .action-bar a{
+      flex:1; text-align:center; padding:13px 10px; border-radius:3px;
+      font-weight:600; font-size:14.5px; text-decoration:none;
+    }
+    footer{padding-bottom:calc(100px + env(safe-area-inset-bottom));}
+    .order-form select, .order-form input{font-size:16px;}
+    .order-form{padding:20px;}
+  }
+  @media (min-width:821px){ .mobile-menu{display:none !important;} }
+
+  /* ---------- Order form with several items ---------- */
+  .order-form .wa-btn{color:#06280f;}
+  .item-row{display:grid; grid-template-columns:1fr 92px 36px; gap:10px; align-items:end; margin-top:14px;}
+  .item-row label{margin:0;}
+  .item-row label select, .item-row label input{margin-top:6px;}
+  .item-row .rm{
+    height:43px; border:1px solid var(--line); background:#fff; color:var(--oxblood);
+    border-radius:3px; font-size:20px; line-height:1; cursor:pointer;
+  }
+  .item-row.solo .rm{visibility:hidden;}
+  .add-item{
+    margin-top:12px; width:100%; padding:10px; background:transparent; color:var(--ink);
+    border:1px dashed rgba(42,33,25,0.35); border-radius:3px; font-size:13.5px; font-weight:500; cursor:pointer;
+  }
+  .add-item:hover{border-color:var(--oxblood); color:var(--oxblood);}
+  .add-item[disabled]{opacity:0.4; cursor:default;}
+  .estimate{margin-top:16px; background:var(--charcoal); color:var(--bone); border-radius:3px; padding:14px 16px; font-size:13.5px;}
+  .estimate .line{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding:4px 0;}
+  .estimate .line small{display:block; opacity:0.6; font-size:11.5px; font-family:'JetBrains Mono', monospace; margin-top:2px;}
+  .estimate .val{font-family:'JetBrains Mono', monospace; white-space:nowrap;}
+  .estimate .line.total{border-top:1px dashed rgba(241,230,211,0.25); margin-top:8px; padding-top:10px; font-weight:600; font-size:15px;}
+  .estimate .save{margin-top:8px; color:var(--mustard); font-family:'JetBrains Mono', monospace; font-size:12px;}
+  .order-form .opt{text-transform:none; letter-spacing:0; opacity:0.7;}
+  .form-note{font-size:12px; color:#8a7c6c; margin:12px 0 0; line-height:1.5;}
+
+  /* ---------- Footer links ---------- */
+  .foot-links{display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:24px; font-size:13px;}
+  .foot-links a{color:rgba(241,230,211,0.8); text-decoration:none;}
+  .foot-links a:hover{color:var(--mustard);}
+
   :focus-visible{outline:2px solid var(--mustard); outline-offset:2px;}
 </style>
 </head>
 <body>
+
+<div class="festive-strip festive-only">🎄 Merry Christmas and a prosperous <b class="fy">2027</b> from all of us at Offal Procurement Network Limited</div>
 
 <header>
   <div class="nav wrap">
@@ -394,13 +578,28 @@
     </a>
     <nav class="links">
       <a href="#products">Products</a>
+      <a class="festive-only" href="#festive">Festive</a>
       <a href="#pricing">Pricing</a>
       <a href="#coverage">Coverage</a>
       <a href="#calculator">Calculator</a>
       <a href="#order">Order</a>
     </nav>
     <a class="nav-cta" href="tel:+254720600635">📞 Call Now</a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span class="bars" aria-hidden="true"></span></button>
   </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a class="m-link" href="#products">Products</a>
+    <a class="m-link festive-only" href="#festive">Festive table</a>
+    <a class="m-link" href="#pricing">Pricing</a>
+    <a class="m-link" href="#coverage">Coverage</a>
+    <a class="m-link" href="#calculator">Calculator</a>
+    <a class="m-link" href="#order">Order</a>
+    <div class="m-actions">
+      <a class="m-call" href="tel:+254720600635">📞 Call now</a>
+      <a class="m-wa" href="https://wa.me/254720600635">WhatsApp</a>
+    </div>
+  </div>
+  <div class="lights festive-only" aria-hidden="true"></div>
 </header>
 
 <div class="stock-bar">
@@ -409,16 +608,19 @@
     <span class="stock-item">✅ Beef</span>
     <span class="stock-item">✅ Liver</span>
     <span class="stock-item">✅ Matumbo</span>
-    <span class="stock-note">Update this line daily — edit the ✅/❌ marks to reflect what's actually in stock.</span>
+    <!-- Owner note: update this line daily. Change a ✅ to ❌ for anything sold out. -->
   </div>
 </div>
 
 <section class="hero" id="top">
   <div class="wrap hero-grid">
     <div>
+      <div class="countdown festive-only" id="countdown" hidden></div>
       <span class="eyebrow">Kisumu Town · Wholesale &amp; Retail Butchery Supply</span>
-      <h1>Beef, liver &amp; matumbo<br>at prices the <em>butcher can't match.</em></h1>
-      <p class="lede">Offal Procurement Network Limited supplies fresh beef, liver and matumbo straight to homes, kiosks and traders across Kisumu — with tiered pricing that gets sharper the more you buy.</p>
+      <h1 class="regular-only">Beef, liver &amp; matumbo<br>at prices the <em>butcher can't match.</em></h1>
+      <h1 class="festive-only">Beef, liver &amp; matumbo<br>for your <em>festive table.</em></h1>
+      <p class="lede regular-only">Offal Procurement Network Limited supplies fresh beef, liver and matumbo straight to homes, kiosks and traders across Kisumu — with tiered pricing that gets sharper the more you buy.</p>
+      <p class="lede festive-only">Offal Procurement Network Limited supplies fresh beef, liver and matumbo to homes, kiosks and traders across Kisumu, at prices the butcher can't match. Stocking up for the festive season? Our tiered pricing gets sharper the more you buy.</p>
       <div class="hero-actions">
         <a href="#calculator" class="btn-primary">Calculate my price →</a>
         <a href="tel:+254720600635" class="btn-secondary">📞 Call Now</a>
@@ -465,7 +667,7 @@
         <div id="saveTagWrap"><span class="save-tag" id="saveTag">Save Ksh 0</span></div>
       </div>
 
-      <a href="#order" class="board-cta">Order this quantity</a>
+      <a href="#order" class="board-cta" id="boardCta">Order this quantity</a>
     </div>
   </div>
 </section>
@@ -508,6 +710,40 @@
           <span class="price mono">Ksh 300/kg</span>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="season festive-only" id="festive">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Festive table</span>
+      <h2>Cooking for the festive season? Start here.</h2>
+      <p>Three ideas built on what we supply, with the real prices, so you can plan the whole order before you call.</p>
+    </div>
+    <div class="fest-grid">
+      <div class="fest-card">
+        <span class="kicker">Family lunch</span>
+        <h3>Beef stew</h3>
+        <p>Slow-simmered beef is the centrepiece of many festive tables. One flat rate, whether you buy a single kilo or forty.</p>
+        <div class="fest-price">Ksh 700/kg · flat rate</div>
+      </div>
+      <div class="fest-card">
+        <span class="kicker">Quick and rich</span>
+        <h3>Liver fry with onions</h3>
+        <p>Ready in minutes and easy to cook for a crowd. The more you buy in a day, the lower the rate per kilo.</p>
+        <div class="fest-price">Retail Ksh 600/kg<br>Mega (20kg+) Ksh 550/kg</div>
+      </div>
+      <div class="fest-card">
+        <span class="kicker">Gatherings and kiosks</span>
+        <h3>Wet-fried or stewed matumbo</h3>
+        <p>Cleaned, market-ready matumbo, with our deepest discount reserved for big festive orders.</p>
+        <div class="fest-price">Retail Ksh 400/kg · Wholesale Ksh 350/kg<br>Mega (20kg+) Ksh 300/kg</div>
+      </div>
+    </div>
+    <div class="fest-cta">
+      <a href="#calculator" class="btn-holly">Price my festive order →</a>
+      <p>Hosting a big gathering or stocking up a kiosk? Mega orders (20kg+) are best placed a day ahead so we can hold your rate.</p>
     </div>
   </div>
 </section>
@@ -624,17 +860,15 @@
 
     <div class="order-form">
       <h3>Quick order</h3>
-      <label>Product</label>
-      <select id="formProduct">
-        <option value="matumbo">Matumbo</option>
-        <option value="liver">Liver</option>
-        <option value="beef">Beef</option>
-      </select>
-      <label>Quantity (kg)</label>
-      <input type="number" id="formKg" min="1" value="3">
-      <label>Your name</label>
-      <input type="text" id="formName" placeholder="e.g. Achieng Otieno">
+      <div id="orderItems"></div>
+      <button class="add-item" id="addItem" type="button">+ Add another item</button>
+      <div class="estimate" id="estimate" aria-live="polite"></div>
+      <label for="formArea">Delivery area <span class="opt">(optional)</span></label>
+      <input type="text" id="formArea" placeholder="e.g. Milimani, Kisumu" autocomplete="off">
+      <label for="formName">Your name</label>
+      <input type="text" id="formName" placeholder="e.g. Achieng Otieno" autocomplete="name">
       <button class="wa-btn" id="waBtn" type="button">Send order on WhatsApp</button>
+      <p class="form-note">The total is an estimate from our price sheet. We confirm the final amount on WhatsApp.</p>
     </div>
   </div>
 </section>
@@ -648,12 +882,51 @@
       </div>
       <div style="font-size:13px;">Beef · Liver · Matumbo — unbeatable discount pricing, every day.</div>
     </div>
+    <div class="foot-links">
+      <a href="#products">Products</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#coverage">Coverage</a>
+      <a href="#order">Order</a>
+      <a href="tel:+254720600635">📞 +254 720 600635</a>
+      <a href="https://wa.me/254720600635">WhatsApp</a>
+    </div>
+    <div class="foot-greeting festive-only">Merry Christmas and a prosperous <span class="fy">2027</span> from all of us at Offal Procurement Network Limited.</div>
     <div class="fine">© <span id="year"></span> Offal Procurement Network Limited. All prices in Kenya Shillings (Ksh) and subject to review.</div>
   </div>
 </footer>
 
+<div class="action-bar">
+  <a class="m-call" href="tel:+254720600635">📞 Call</a>
+  <a class="m-wa" href="https://wa.me/254720600635?text=Hello%20Offal%20Procurement%20Network%20Limited%2C%20I%27d%20like%20to%20place%20an%20order.">WhatsApp us</a>
+</div>
+
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---- Festive extras: countdown chip + greeting year ----
+  (function(){
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth();
+    var today = new Date(y, m, now.getDate());
+    var greetYear = (m === 11) ? y + 1 : y;
+    document.querySelectorAll('.fy').forEach(function(el){ el.textContent = greetYear; });
+
+    var chip = document.getElementById('countdown');
+    if(!chip) return;
+    var toXmas = Math.round((new Date(y, 11, 25) - today) / 864e5);
+    var toNewYear = Math.round((new Date(y + 1, 0, 1) - today) / 864e5);
+    var txt = '';
+    if(m === 11 && toXmas > 1) txt = '<span class="n">' + toXmas + '</span> days to Christmas';
+    else if(m === 11 && toXmas === 1) txt = 'Christmas is <span class="n">tomorrow</span>';
+    else if(m === 11 && toXmas === 0) txt = 'Merry <span class="n">Christmas</span>!';
+    else if(m === 11 && toNewYear > 1) txt = '<span class="n">' + toNewYear + '</span> days to New Year';
+    else if(m === 11 && toNewYear === 1) txt = 'New Year is <span class="n">tomorrow</span>';
+    else if(m === 0 && now.getDate() === 1) txt = 'Happy <span class="n">New Year</span>!';
+    if(txt){
+      chip.innerHTML = '<span aria-hidden="true">🎄</span> ' + txt;
+      chip.hidden = false;
+    }
+  })();
 
   // ---- Pricing data ----
   const PRICES = {
@@ -727,17 +1000,141 @@
   kgSlider.addEventListener('input', render);
   render();
 
-  // ---- Quick order -> WhatsApp ----
+  // ---- Phone menu ----
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function setMenu(open){
+    mobileMenu.classList.toggle('open', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuToggle.addEventListener('click', ()=> setMenu(!mobileMenu.classList.contains('open')));
+  mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMenu(false)));
+  document.addEventListener('keydown', e=>{ if(e.key === 'Escape') setMenu(false); });
+  window.matchMedia('(min-width: 821px)').addEventListener('change', e=>{ if(e.matches) setMenu(false); });
+
+  // ---- Quick order: several items, estimated total, WhatsApp message ----
   const WHATSAPP_NUMBER = "254720600635";
+  const PRODUCT_LABEL = { matumbo:'Matumbo', liver:'Liver', beef:'Beef' };
+  const TIER_NAME = { retail:'Retail', wholesale:'Wholesale', mega:'Mega sale' };
+  const MAX_ROWS = 6;
+
+  const orderItemsEl = document.getElementById('orderItems');
+  const estimateEl = document.getElementById('estimate');
+  const addItemBtn = document.getElementById('addItem');
+  let orderRows = [{ product:'matumbo', kg:3 }];
+  let orderTouched = false;
+
+  function formatKg(kg){ return Number.isInteger(kg) ? String(kg) : kg.toFixed(1); }
+
+  // Tier is decided per product from the combined kg of that product in the order.
+  function computeOrder(){
+    const kgByProduct = {};
+    orderRows.forEach(r=>{ if(r.kg > 0) kgByProduct[r.product] = (kgByProduct[r.product] || 0) + r.kg; });
+    const lines = [];
+    let sum = 0, saved = 0;
+    orderRows.forEach(r=>{
+      if(!(r.kg > 0)) return;
+      let rate, tier, butcher = 0;
+      if(r.product === 'beef'){
+        rate = PRICES.beef.flat; tier = 'Flat rate';
+      } else {
+        const t = tierFor(kgByProduct[r.product]);
+        rate = PRICES[r.product][t]; tier = TIER_NAME[t]; butcher = PRICES[r.product].butcher;
+      }
+      const total = rate * r.kg;
+      sum += total;
+      if(butcher) saved += (butcher - rate) * r.kg;
+      lines.push({ row:r, rate, tier, total });
+    });
+    return { lines, sum, saved };
+  }
+
+  function renderEstimate(){
+    const o = computeOrder();
+    if(!o.lines.length){
+      estimateEl.innerHTML = '<div class="line"><span>Enter a quantity to see your estimated total.</span></div>';
+      return;
+    }
+    let h = '';
+    o.lines.forEach(L=>{
+      h += '<div class="line"><span>' + formatKg(L.row.kg) + 'kg ' + PRODUCT_LABEL[L.row.product] +
+           '<small>' + L.tier + ' · ' + fmt(L.rate) + '/kg</small></span><span class="val">' + fmt(L.total) + '</span></div>';
+    });
+    h += '<div class="line total"><span>Estimated total</span><span class="val">' + fmt(o.sum) + '</span></div>';
+    if(o.saved > 0) h += '<div class="save">You save ' + fmt(o.saved) + ' against typical butcher prices</div>';
+    estimateEl.innerHTML = h;
+  }
+
+  function buildRows(){
+    orderItemsEl.innerHTML = '';
+    orderRows.forEach((row, i)=>{
+      const el = document.createElement('div');
+      el.className = 'item-row' + (orderRows.length === 1 ? ' solo' : '');
+      el.innerHTML =
+        '<label>Product<select aria-label="Product for item ' + (i+1) + '">' +
+          '<option value="matumbo">Matumbo</option><option value="liver">Liver</option><option value="beef">Beef</option>' +
+        '</select></label>' +
+        '<label>Kg<input type="number" min="0.5" step="0.5" inputmode="decimal" aria-label="Quantity in kg for item ' + (i+1) + '"></label>' +
+        '<button type="button" class="rm" aria-label="Remove item ' + (i+1) + '">×</button>';
+      const sel = el.querySelector('select');
+      const inp = el.querySelector('input');
+      sel.value = row.product;
+      inp.value = row.kg;
+      sel.addEventListener('change', ()=>{ row.product = sel.value; orderTouched = true; renderEstimate(); });
+      inp.addEventListener('input', ()=>{ const v = parseFloat(inp.value); row.kg = isNaN(v) ? 0 : v; orderTouched = true; renderEstimate(); });
+      el.querySelector('.rm').addEventListener('click', ()=>{
+        if(orderRows.length > 1){ orderRows.splice(i, 1); buildRows(); renderEstimate(); }
+      });
+      orderItemsEl.appendChild(el);
+    });
+    addItemBtn.disabled = orderRows.length >= MAX_ROWS;
+  }
+
+  addItemBtn.addEventListener('click', ()=>{
+    if(orderRows.length >= MAX_ROWS) return;
+    const used = orderRows.map(r=>r.product);
+    const next = ['matumbo','liver','beef'].find(p=> used.indexOf(p) === -1) || 'matumbo';
+    orderRows.push({ product:next, kg:1 });
+    orderTouched = true;
+    buildRows(); renderEstimate();
+  });
+
+  // "Order this quantity" on the price board fills the order form.
+  document.getElementById('boardCta').addEventListener('click', ()=>{
+    const kg = parseInt(kgSlider.value, 10);
+    if(!orderTouched){
+      orderRows = [{ product:currentProduct, kg }];
+    } else {
+      const existing = orderRows.find(r=> r.product === currentProduct);
+      if(existing) existing.kg = kg; else if(orderRows.length < MAX_ROWS) orderRows.push({ product:currentProduct, kg });
+    }
+    orderTouched = true;
+    buildRows(); renderEstimate();
+  });
 
   document.getElementById('waBtn').addEventListener('click', ()=>{
-    const product = document.getElementById('formProduct').value;
-    const kg = document.getElementById('formKg').value || 1;
-    const name = document.getElementById('formName').value || 'Customer';
-    const msg = `Hello Offal Procurement Network Limited, this is ${name}. I would like to order ${kg}kg of ${product}. Please confirm price and delivery to Kisumu Town.`;
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    const o = computeOrder();
+    if(!o.lines.length){
+      const firstKg = orderItemsEl.querySelector('input');
+      if(firstKg) firstKg.focus();
+      return;
+    }
+    const name = document.getElementById('formName').value.trim() || 'a customer';
+    const area = document.getElementById('formArea').value.trim();
+    const parts = ['Hello Offal Procurement Network Limited, this is ' + name + '.', 'I would like to order:'];
+    o.lines.forEach(L=>{
+      parts.push('- ' + formatKg(L.row.kg) + 'kg ' + PRODUCT_LABEL[L.row.product] + ' (' + L.tier + ', ' + fmt(L.rate) + '/kg) = ' + fmt(L.total));
+    });
+    parts.push('Estimated total: ' + fmt(o.sum));
+    if(area) parts.push('Delivery area: ' + area);
+    parts.push('Please confirm availability, price and delivery.');
+    const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(parts.join('\n'));
     window.open(url, '_blank');
   });
+
+  buildRows();
+  renderEstimate();
 </script>
 
 </body>
