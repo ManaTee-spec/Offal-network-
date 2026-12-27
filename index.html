@@ -23,6 +23,8 @@
 <meta property="og:site_name" content="Offal Procurement Network Limited">
 <meta name="description" content="Offal Procurement Network Limited — fresh beef, liver and matumbo in Kisumu Town at unbeatable wholesale and retail prices.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://manatee-spec.github.io/Offal-network-/logo.png">
+<meta name="twitter:card" content="summary">
 <meta property="og:title" content="Offal Procurement Network Limited | Kisumu Town">
 <meta property="og:description" content="Fresh beef, liver and matumbo in Kisumu Town at unbeatable wholesale and retail prices. Order on WhatsApp.">
 <meta property="og:locale" content="en_KE">
@@ -118,6 +120,13 @@
   }
   .stock-label{font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em;}
   .stock-item{white-space:nowrap;}
+  .stock-item.out{opacity:.6; text-decoration:line-through;}
+  .stock-updated{margin-left:auto; font-size:12px; opacity:.75; white-space:nowrap;}
+  .notice{background:var(--oxblood); color:#fff; text-align:center; padding:11px 18px; font-size:14px; line-height:1.45;}
+  .notice[hidden]{display:none;}
+  .stock-warn{margin-top:12px; padding:10px 12px; border-radius:8px; background:rgba(198,138,46,.16); color:var(--mustard); font-size:13px;}
+  .stock-warn[hidden]{display:none;}
+  .estimate .warn{margin-top:10px; font-size:13px; color:var(--oxblood);}
   .stock-note{
     font-size:11px; font-weight:400; opacity:0.75; font-style:italic; margin-left:auto;
   }
@@ -561,9 +570,39 @@
   .foot-links a:hover{color:var(--mustard);}
 
   :focus-visible{outline:2px solid var(--mustard); outline-offset:2px;}
+
+  .faq{background:var(--offwhite); padding:80px 0;}
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-item summary{
+    list-style:none; cursor:pointer; padding:18px 40px 18px 0; position:relative;
+    font-family:'Fraunces',serif; font-weight:600; font-size:18px; color:var(--ink);
+  }
+  .faq-item summary::-webkit-details-marker{display:none;}
+  .faq-item summary::after{
+    content:"+"; position:absolute; right:6px; top:50%; transform:translateY(-50%);
+    font-size:26px; color:var(--oxblood); transition:transform .2s;
+  }
+  .faq-item[open] summary::after{content:"–";}
+  .faq-item p{margin:0 0 18px; padding-right:30px; color:#5a4c40; font-size:15px; line-height:1.65;}
+  .skip-link{position:absolute; left:-999px; top:8px; background:var(--mustard); color:#1B1815; padding:10px 16px; z-index:200; border-radius:6px; font-weight:600;}
+  .skip-link:focus{left:8px;}
+  .share-btn{
+    display:inline-block; margin-top:14px; padding:10px 16px; border:1px solid var(--line-dark);
+    border-radius:8px; color:var(--bone); font-size:13px; text-decoration:none;
+  }
+  .totop{
+    position:fixed; right:14px; bottom:90px; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line-dark); background:var(--charcoal); color:var(--bone);
+    font-size:20px; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .25s; z-index:60;
+  }
+  .totop.show{opacity:.92; pointer-events:auto;}
+  @media (min-width:821px){ .totop{bottom:24px;} }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I place an order?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Quick order form on this page and tap Send order on WhatsApp, or call or WhatsApp +254 720 600635 directly. We confirm the final amount with you on WhatsApp."}}, {"@type": "Question", "name": "What are your prices per kg?", "acceptedAnswer": {"@type": "Answer", "text": "Retail: matumbo Ksh 400, liver Ksh 600. Wholesale: matumbo Ksh 350, liver Ksh 600. Mega orders of over 20kg daily: matumbo Ksh 300, liver Ksh 550. Beef is a constant Ksh 700 per kg."}}, {"@type": "Question", "name": "What counts as a Mega order?", "acceptedAnswer": {"@type": "Answer", "text": "Mega pricing is for buyers taking over 20kg daily. Mega orders are best placed a day ahead so we can hold your rate."}}, {"@type": "Question", "name": "Which areas do you supply?", "acceptedAnswer": {"@type": "Answer", "text": "We supply 11 counties: Baringo, Kakamega, Vihiga, Busia, Siaya, Kisumu, Homa Bay, Migori, Kisii, Nyamira and Nairobi."}}, {"@type": "Question", "name": "Do you open on Sundays?", "acceptedAnswer": {"@type": "Answer", "text": "No. We are closed on Sundays."}}, {"@type": "Question", "name": "How much cheaper are you than a butcher?", "acceptedAnswer": {"@type": "Answer", "text": "A typical butcher charges about Ksh 800/kg for liver and Ksh 480/kg for matumbo. Our retail liver is Ksh 600/kg, and matumbo Ksh 400/kg, with lower rates for wholesale and Mega orders."}}]}</script>
 </head>
 <body>
+<a class="skip-link" href="#products">Skip to content</a>
 
 <div class="festive-strip festive-only">🎄 Merry Christmas and a prosperous <b class="fy">2027</b> from all of us at Offal Procurement Network Limited</div>
 
@@ -593,6 +632,7 @@
     <a class="m-link" href="#pricing">Pricing</a>
     <a class="m-link" href="#coverage">Coverage</a>
     <a class="m-link" href="#calculator">Calculator</a>
+    <a class="m-link" href="#faq">FAQ</a>
     <a class="m-link" href="#order">Order</a>
     <div class="m-actions">
       <a class="m-call" href="tel:+254720600635">📞 Call now</a>
@@ -602,13 +642,15 @@
   <div class="lights festive-only" aria-hidden="true"></div>
 </header>
 
+<div class="notice" id="notice" role="status" hidden></div>
+
 <div class="stock-bar">
   <div class="wrap stock-bar-inner">
     <span class="stock-label">Today's Stock:</span>
-    <span class="stock-item">✅ Beef</span>
-    <span class="stock-item">✅ Liver</span>
-    <span class="stock-item">✅ Matumbo</span>
-    <!-- Owner note: update this line daily. Change a ✅ to ❌ for anything sold out. -->
+    <span class="stock-item" data-stock="beef">✅ Beef</span>
+    <span class="stock-item" data-stock="liver">✅ Liver</span>
+    <span class="stock-item" data-stock="matumbo">✅ Matumbo</span>
+    <span class="stock-updated" id="stockUpdated" hidden></span>
   </div>
 </div>
 
@@ -650,6 +692,8 @@
           <span class="tier-badge" id="tierBadge">RETAIL</span>
         </div>
       </div>
+
+      <div class="stock-warn" id="boardWarn" hidden>Currently out of stock. Message us to ask about the next batch.</div>
 
       <div class="board-result">
         <div class="result-line">
@@ -840,6 +884,16 @@
   </div>
 </section>
 
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="tag">Questions</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq-list"><details class="faq-item"><summary>How do I place an order?</summary><p>Use the Quick order form on this page and tap Send order on WhatsApp, or call or WhatsApp +254 720 600635 directly. We confirm the final amount with you on WhatsApp.</p></details><details class="faq-item"><summary>What are your prices per kg?</summary><p>Retail: matumbo Ksh 400, liver Ksh 600. Wholesale: matumbo Ksh 350, liver Ksh 600. Mega orders of over 20kg daily: matumbo Ksh 300, liver Ksh 550. Beef is a constant Ksh 700 per kg.</p></details><details class="faq-item"><summary>What counts as a Mega order?</summary><p>Mega pricing is for buyers taking over 20kg daily. Mega orders are best placed a day ahead so we can hold your rate.</p></details><details class="faq-item"><summary>Which areas do you supply?</summary><p>We supply 11 counties: Baringo, Kakamega, Vihiga, Busia, Siaya, Kisumu, Homa Bay, Migori, Kisii, Nyamira and Nairobi.</p></details><details class="faq-item"><summary>Do you open on Sundays?</summary><p>No. We are closed on Sundays.</p></details><details class="faq-item"><summary>How much cheaper are you than a butcher?</summary><p>A typical butcher charges about Ksh 800/kg for liver and Ksh 480/kg for matumbo. Our retail liver is Ksh 600/kg, and matumbo Ksh 400/kg, with lower rates for wholesale and Mega orders.</p></details></div>
+  </div>
+</section>
+
 <section class="order" id="order">
   <div class="wrap order-grid">
     <div>
@@ -886,10 +940,12 @@
       <a href="#products">Products</a>
       <a href="#pricing">Pricing</a>
       <a href="#coverage">Coverage</a>
+      <a href="#faq">FAQ</a>
       <a href="#order">Order</a>
       <a href="tel:+254720600635">📞 +254 720 600635</a>
       <a href="https://wa.me/254720600635">WhatsApp</a>
     </div>
+    <div><a class="share-btn" id="shareBtn" href="https://wa.me/?text=Offal%20Procurement%20Network%20Limited%20-%20beef%2C%20liver%20and%20matumbo%20at%20unbeatable%20prices%20in%20Kisumu%3A%20https%3A%2F%2Fmanatee-spec.github.io%2FOffal-network-%2F">Share this site on WhatsApp</a></div>
     <div class="foot-greeting festive-only">Merry Christmas and a prosperous <span class="fy">2027</span> from all of us at Offal Procurement Network Limited.</div>
     <div class="fine">© <span id="year"></span> Offal Procurement Network Limited. All prices in Kenya Shillings (Ksh) and subject to review.</div>
   </div>
@@ -961,7 +1017,15 @@
   const saveTagWrap = document.getElementById('saveTagWrap');
   const saveTag = document.getElementById('saveTag');
 
+  const STOCK = { beef:true, liver:true, matumbo:true };
+  const NAMES = { beef:'Beef', liver:'Liver', matumbo:'Matumbo' };
+  window.__STOCK = STOCK;
+  function updateBoardWarn(){
+    const w = document.getElementById('boardWarn');
+    if(w) w.hidden = STOCK[currentProduct] !== false;
+  }
   function render(){
+    updateBoardWarn();
     const kg = parseInt(kgSlider.value, 10);
     kgVal.textContent = kg;
     totalKg.textContent = kg;
@@ -1063,6 +1127,9 @@
     });
     h += '<div class="line total"><span>Estimated total</span><span class="val">' + fmt(o.sum) + '</span></div>';
     if(o.saved > 0) h += '<div class="save">You save ' + fmt(o.saved) + ' against typical butcher prices</div>';
+    const outs = [];
+    o.lines.forEach(L=>{ const k = L.row.product; if(STOCK[k] === false && outs.indexOf(NAMES[k]) === -1) outs.push(NAMES[k]); });
+    if(outs.length) h += '<div class="warn">Currently out of stock: ' + outs.join(', ') + '. We will confirm availability on WhatsApp.</div>';
     estimateEl.innerHTML = h;
   }
 
@@ -1135,7 +1202,36 @@
 
   buildRows();
   renderEstimate();
+  window.__refreshStock = function(){ render(); renderEstimate(); };
+</script>
+<script>
+// ---- Owner settings: reads settings.json (edit that file to change stock, notice and update date) ----
+(function(){
+  fetch('settings.json?t=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(cfg){
+      if(!cfg) return;
+      var st = cfg.stock || {};
+      document.querySelectorAll('[data-stock]').forEach(function(el){
+        var k = el.getAttribute('data-stock'), ok = st[k] !== false;
+        el.classList.toggle('out', !ok);
+        el.textContent = (ok ? '✅ ' : '❌ ') + NAMES_[k];
+      });
+      Object.keys(STOCK_ref).forEach(function(k){ STOCK_ref[k] = st[k] !== false; });
+      var n = document.getElementById('notice'), msg = (cfg.announcement || '').trim();
+      if(n){ n.textContent = msg; n.hidden = !msg; }
+      var u = document.getElementById('stockUpdated'), ut = (cfg.updated || '').trim();
+      if(u){ u.textContent = ut ? 'Updated ' + ut : ''; u.hidden = !ut; }
+      if(window.__refreshStock) window.__refreshStock();
+    })
+    .catch(function(){});
+  var NAMES_ = { beef:'Beef', liver:'Liver', matumbo:'Matumbo' };
+  var STOCK_ref = window.__STOCK;
+})();
 </script>
 
+
+<button class="totop" id="toTop" aria-label="Back to top" type="button">↑</button>
+<script>(function(){var b=document.getElementById("toTop");if(!b)return;window.addEventListener("scroll",function(){b.classList.toggle("show",window.scrollY>900)},{passive:true});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});})();</script>
 </body>
 </html>

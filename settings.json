@@ -1,0 +1,10 @@
+{
+  "_help": "To update the website: change true to false for anything sold out, type a message in announcement (leave it empty to hide it), and set updated to today's date. Keep the quotation marks and commas exactly as they are.",
+  "stock": {
+    "beef": true,
+    "liver": true,
+    "matumbo": true
+  },
+  "announcement": "",
+  "updated": ""
+}
