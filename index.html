@@ -587,6 +587,9 @@
   .faq-item p{margin:0 0 18px; padding-right:30px; color:#5a4c40; font-size:15px; line-height:1.65;}
   .skip-link{position:absolute; left:-999px; top:8px; background:var(--mustard); color:#1B1815; padding:10px 16px; z-index:200; border-radius:6px; font-weight:600;}
   .skip-link:focus{left:8px;}
+  .newyear{background:var(--charcoal); padding:34px 0;}
+  .newyear[hidden]{display:none;}
+  .newyear img{display:block; width:100%; max-width:760px; height:auto; margin:0 auto; border-radius:14px; box-shadow:0 10px 36px rgba(0,0,0,.45);}
   .share-btn{
     display:inline-block; margin-top:14px; padding:10px 16px; border:1px solid var(--line-dark);
     border-radius:8px; color:var(--bone); font-size:13px; text-decoration:none;
@@ -713,6 +716,12 @@
 
       <a href="#order" class="board-cta" id="boardCta">Order this quantity</a>
     </div>
+  </div>
+</section>
+
+<section class="newyear" id="newyear" hidden>
+  <div class="wrap">
+    <img src="banner.jpg" width="720" height="666" alt="Happy New Year 2027 from Offal Procurement Network Limited. We appreciate our valued clients, suppliers and partners for the trust and support throughout 2026." loading="lazy">
   </div>
 </section>
 
@@ -1233,5 +1242,19 @@
 
 <button class="totop" id="toTop" aria-label="Back to top" type="button">↑</button>
 <script>(function(){var b=document.getElementById("toTop");if(!b)return;window.addEventListener("scroll",function(){b.classList.toggle("show",window.scrollY>900)},{passive:true});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});})();</script>
+<script>
+// New Year banner: shown 26 Dec to 7 Jan. Add ?festive=1 to the address to preview it, ?festive=0 to hide it.
+(function(){
+  try{
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    var on = (m === 11 && day >= 26) || (m === 0 && day <= 7);
+    var q = new URLSearchParams(location.search).get('festive');
+    if(q === '1') on = true;
+    if(q === '0') on = false;
+    var el = document.getElementById('newyear');
+    if(el) el.hidden = !on;
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
