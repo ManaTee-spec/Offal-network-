@@ -1,10 +1,28 @@
 {
-  "_help": "To update the website: change true to false for anything sold out, type a message in announcement (leave it empty to hide it), and set updated to today's date. Keep the quotation marks and commas exactly as they are.",
+  "_help": "To update the website: change true to false for anything sold out, type a message in announcement (leave it empty to hide it), set updated to today's date, and change prices (numbers only, no Ksh). Keep the quotation marks and commas exactly as they are.",
   "stock": {
     "beef": true,
     "liver": true,
     "matumbo": true
   },
+  "prices": {
+    "beef": 700,
+    "liver": {
+      "retail": 600,
+      "wholesale": 600,
+      "mega": 550,
+      "butcher": 800
+    },
+    "matumbo": {
+      "retail": 400,
+      "wholesale": 350,
+      "mega": 300,
+      "butcher": 480
+    }
+  },
   "announcement": "",
-  "updated": ""
+  "updated": "",
+  "analytics": {
+    "goatcounter": "opnl"
+  }
 }

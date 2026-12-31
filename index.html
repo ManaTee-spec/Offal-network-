@@ -604,6 +604,9 @@
     .ny-card{grid-template-columns:1fr; gap:22px; padding-top:30px;}
     .ny-card p{margin-bottom:18px;}
   }
+  .copy-btn{margin-left:8px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; background:transparent; font-size:12px; color:var(--oxblood); cursor:pointer;}
+  .reorder{display:block; width:100%; margin:0 0 16px; padding:11px 14px; border:1px dashed var(--oxblood); border-radius:8px; background:rgba(122,36,24,.06); color:var(--oxblood); font-size:14px; font-weight:600; text-align:left; cursor:pointer;}
+  .reorder[hidden]{display:none;}
   .share-btn{
     display:inline-block; margin-top:14px; padding:10px 16px; border:1px solid var(--line-dark);
     border-radius:8px; color:var(--bone); font-size:13px; text-decoration:none;
@@ -616,7 +619,7 @@
   .totop.show{opacity:.92; pointer-events:auto;}
   @media (min-width:821px){ .totop{bottom:24px;} }
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I place an order?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Quick order form on this page and tap Send order on WhatsApp, or call or WhatsApp +254 720 600635 directly. We confirm the final amount with you on WhatsApp."}}, {"@type": "Question", "name": "What are your prices per kg?", "acceptedAnswer": {"@type": "Answer", "text": "Retail: matumbo Ksh 400, liver Ksh 600. Wholesale: matumbo Ksh 350, liver Ksh 600. Mega orders of over 20kg daily: matumbo Ksh 300, liver Ksh 550. Beef is a constant Ksh 700 per kg."}}, {"@type": "Question", "name": "What counts as a Mega order?", "acceptedAnswer": {"@type": "Answer", "text": "Mega pricing is for buyers taking over 20kg daily. Mega orders are best placed a day ahead so we can hold your rate."}}, {"@type": "Question", "name": "Which areas do you supply?", "acceptedAnswer": {"@type": "Answer", "text": "We supply 11 counties: Baringo, Kakamega, Vihiga, Busia, Siaya, Kisumu, Homa Bay, Migori, Kisii, Nyamira and Nairobi."}}, {"@type": "Question", "name": "Do you open on Sundays?", "acceptedAnswer": {"@type": "Answer", "text": "No. We are closed on Sundays."}}, {"@type": "Question", "name": "How much cheaper are you than a butcher?", "acceptedAnswer": {"@type": "Answer", "text": "A typical butcher charges about Ksh 800/kg for liver and Ksh 480/kg for matumbo. Our retail liver is Ksh 600/kg, and matumbo Ksh 400/kg, with lower rates for wholesale and Mega orders."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I place an order?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Quick order form on this page and tap Send order on WhatsApp, or call or WhatsApp +254 720 600635 directly. We confirm the final amount with you on WhatsApp."}}, {"@type": "Question", "name": "What are your prices per kg?", "acceptedAnswer": {"@type": "Answer", "text": "See the price sheet on this page for today's retail, wholesale and Mega prices per kg."}}, {"@type": "Question", "name": "What counts as a Mega order?", "acceptedAnswer": {"@type": "Answer", "text": "Mega pricing is for buyers taking over 20kg daily. Mega orders are best placed a day ahead so we can hold your rate."}}, {"@type": "Question", "name": "Which areas do you supply?", "acceptedAnswer": {"@type": "Answer", "text": "We supply 11 counties: Baringo, Kakamega, Vihiga, Busia, Siaya, Kisumu, Homa Bay, Migori, Kisii, Nyamira and Nairobi."}}, {"@type": "Question", "name": "How do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "We take payment by M-Pesa on +254 720 600635, the same number we use on WhatsApp. We confirm your final total on WhatsApp first, then you pay."}}, {"@type": "Question", "name": "Do you open on Sundays?", "acceptedAnswer": {"@type": "Answer", "text": "No. We are closed on Sundays."}}, {"@type": "Question", "name": "How much cheaper are you than a butcher?", "acceptedAnswer": {"@type": "Answer", "text": "Our retail prices for liver and matumbo are below typical butcher prices, with lower rates again for wholesale and Mega orders."}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#products">Skip to content</a>
@@ -765,7 +768,7 @@
         <p>Prime butchery-grade beef at one flat rate, every day — no tiers, no surprises, whether you're buying one kilo or forty.</p>
         <div class="price-row">
           <span class="from">Flat rate</span>
-          <span class="price mono">Ksh 700/kg</span>
+          <span class="price mono"><span data-p="beef">Ksh 700</span>/kg</span>
         </div>
       </div>
       <div class="tag-card">
@@ -775,7 +778,7 @@
         <p>Fresh beef liver, sold on a sliding scale — the more you buy in a day, the less you pay per kilo.</p>
         <div class="price-row">
           <span class="from">From (mega 20kg+)</span>
-          <span class="price mono">Ksh 550/kg</span>
+          <span class="price mono"><span data-p="liver.mega">Ksh 550</span>/kg</span>
         </div>
       </div>
       <div class="tag-card">
@@ -785,7 +788,7 @@
         <p>Cleaned, market-ready tripe (matumbo) at our sharpest discount of the three — built for kiosks and traders buying daily.</p>
         <div class="price-row">
           <span class="from">From (mega 20kg+)</span>
-          <span class="price mono">Ksh 300/kg</span>
+          <span class="price mono"><span data-p="matumbo.mega">Ksh 300</span>/kg</span>
         </div>
       </div>
     </div>
@@ -804,19 +807,19 @@
         <span class="kicker">Family lunch</span>
         <h3>Beef stew</h3>
         <p>Slow-simmered beef is the centrepiece of many festive tables. One flat rate, whether you buy a single kilo or forty.</p>
-        <div class="fest-price">Ksh 700/kg · flat rate</div>
+        <div class="fest-price"><span data-p="beef">Ksh 700</span>/kg · flat rate</div>
       </div>
       <div class="fest-card">
         <span class="kicker">Quick and rich</span>
         <h3>Liver fry with onions</h3>
         <p>Ready in minutes and easy to cook for a crowd. The more you buy in a day, the lower the rate per kilo.</p>
-        <div class="fest-price">Retail Ksh 600/kg<br>Mega (20kg+) Ksh 550/kg</div>
+        <div class="fest-price">Retail <span data-p="liver.retail">Ksh 600</span>/kg<br>Mega (20kg+) <span data-p="liver.mega">Ksh 550</span>/kg</div>
       </div>
       <div class="fest-card">
         <span class="kicker">Gatherings and kiosks</span>
         <h3>Wet-fried or stewed matumbo</h3>
         <p>Cleaned, market-ready matumbo, with our deepest discount reserved for big festive orders.</p>
-        <div class="fest-price">Retail Ksh 400/kg · Wholesale Ksh 350/kg<br>Mega (20kg+) Ksh 300/kg</div>
+        <div class="fest-price">Retail <span data-p="matumbo.retail">Ksh 400</span>/kg · Wholesale <span data-p="matumbo.wholesale">Ksh 350</span>/kg<br>Mega (20kg+) <span data-p="matumbo.mega">Ksh 300</span>/kg</div>
       </div>
     </div>
     <div class="fest-cta">
@@ -838,16 +841,16 @@
         <h3>Retail</h3>
         <div class="tier-sub">1–4 KG PER PRODUCT</div>
         <ul>
-          <li><span>Matumbo</span><span class="p">Ksh 400/kg</span></li>
-          <li><span>Liver</span><span class="p">Ksh 600/kg</span></li>
+          <li><span>Matumbo</span><span class="p"><span data-p="matumbo.retail">Ksh 400</span>/kg</span></li>
+          <li><span>Liver</span><span class="p"><span data-p="liver.retail">Ksh 600</span>/kg</span></li>
         </ul>
       </div>
       <div class="tier-card">
         <h3>Wholesale</h3>
         <div class="tier-sub">5–19 KG PER PRODUCT</div>
         <ul>
-          <li><span>Matumbo</span><span class="p">Ksh 350/kg</span></li>
-          <li><span>Liver</span><span class="p">Ksh 600/kg</span></li>
+          <li><span>Matumbo</span><span class="p"><span data-p="matumbo.wholesale">Ksh 350</span>/kg</span></li>
+          <li><span>Liver</span><span class="p"><span data-p="liver.wholesale">Ksh 600</span>/kg</span></li>
         </ul>
       </div>
       <div class="tier-card mega">
@@ -855,12 +858,12 @@
         <h3>Mega Sale</h3>
         <div class="tier-sub">20 KG+ PER PRODUCT, DAILY</div>
         <ul>
-          <li><span>Matumbo</span><span class="p mustard">Ksh 300/kg</span></li>
-          <li><span>Liver</span><span class="p mustard">Ksh 550/kg</span></li>
+          <li><span>Matumbo</span><span class="p mustard"><span data-p="matumbo.mega">Ksh 300</span>/kg</span></li>
+          <li><span>Liver</span><span class="p mustard"><span data-p="liver.mega">Ksh 550</span>/kg</span></li>
         </ul>
       </div>
     </div>
-    <div class="beef-note">Beef stays flat at <b>Ksh 700/kg</b> across every tier · Butcher benchmark: liver <b>Ksh 800/kg</b>, matumbo <b>Ksh 480/kg</b></div>
+    <div class="beef-note">Beef stays flat at <b><span data-p="beef">Ksh 700</span>/kg</b> across every tier · Butcher benchmark: liver <b><span data-p="liver.butcher">Ksh 800</span>/kg</b>, matumbo <b><span data-p="matumbo.butcher">Ksh 480</span>/kg</b></div>
   </div>
 </section>
 
@@ -924,7 +927,7 @@
       <span class="tag">Questions</span>
       <h2>Frequently asked questions</h2>
     </div>
-    <div class="faq-list"><details class="faq-item"><summary>How do I place an order?</summary><p>Use the Quick order form on this page and tap Send order on WhatsApp, or call or WhatsApp +254 720 600635 directly. We confirm the final amount with you on WhatsApp.</p></details><details class="faq-item"><summary>What are your prices per kg?</summary><p>Retail: matumbo Ksh 400, liver Ksh 600. Wholesale: matumbo Ksh 350, liver Ksh 600. Mega orders of over 20kg daily: matumbo Ksh 300, liver Ksh 550. Beef is a constant Ksh 700 per kg.</p></details><details class="faq-item"><summary>What counts as a Mega order?</summary><p>Mega pricing is for buyers taking over 20kg daily. Mega orders are best placed a day ahead so we can hold your rate.</p></details><details class="faq-item"><summary>Which areas do you supply?</summary><p>We supply 11 counties: Baringo, Kakamega, Vihiga, Busia, Siaya, Kisumu, Homa Bay, Migori, Kisii, Nyamira and Nairobi.</p></details><details class="faq-item"><summary>Do you open on Sundays?</summary><p>No. We are closed on Sundays.</p></details><details class="faq-item"><summary>How much cheaper are you than a butcher?</summary><p>A typical butcher charges about Ksh 800/kg for liver and Ksh 480/kg for matumbo. Our retail liver is Ksh 600/kg, and matumbo Ksh 400/kg, with lower rates for wholesale and Mega orders.</p></details></div>
+    <div class="faq-list"><details class="faq-item"><summary>How do I place an order?</summary><p>Use the Quick order form on this page and tap Send order on WhatsApp, or call or WhatsApp +254 720 600635 directly. We confirm the final amount with you on WhatsApp.</p></details><details class="faq-item"><summary>What are your prices per kg?</summary><p>Retail: matumbo <span data-p="matumbo.retail">Ksh 400</span>, liver <span data-p="liver.retail">Ksh 600</span>. Wholesale: matumbo <span data-p="matumbo.wholesale">Ksh 350</span>, liver <span data-p="liver.wholesale">Ksh 600</span>. Mega orders of over 20kg daily: matumbo <span data-p="matumbo.mega">Ksh 300</span>, liver <span data-p="liver.mega">Ksh 550</span>. Beef is a constant <span data-p="beef">Ksh 700</span> per kg.</p></details><details class="faq-item"><summary>What counts as a Mega order?</summary><p>Mega pricing is for buyers taking over 20kg daily. Mega orders are best placed a day ahead so we can hold your rate.</p></details><details class="faq-item"><summary>Which areas do you supply?</summary><p>We supply 11 counties: Baringo, Kakamega, Vihiga, Busia, Siaya, Kisumu, Homa Bay, Migori, Kisii, Nyamira and Nairobi.</p></details><details class="faq-item"><summary>How do I pay?</summary><p>We take payment by M-Pesa on +254 720 600635, the same number we use on WhatsApp. We confirm your final total on WhatsApp first, then you pay.</p></details><details class="faq-item"><summary>Do you open on Sundays?</summary><p>No. We are closed on Sundays.</p></details><details class="faq-item"><summary>How much cheaper are you than a butcher?</summary><p>A typical butcher charges about <span data-p="liver.butcher">Ksh 800</span>/kg for liver and <span data-p="matumbo.butcher">Ksh 480</span>/kg for matumbo. Our retail liver is <span data-p="liver.retail">Ksh 600</span>/kg, and matumbo <span data-p="matumbo.retail">Ksh 400</span>/kg, with lower rates for wholesale and Mega orders.</p></details></div>
   </div>
 </section>
 
@@ -939,8 +942,10 @@
       <ul class="contact-list">
         <li><span class="k">Location</span><span>Kisumu Town, Kenya</span></li>
         <li><span class="k">WhatsApp</span><span><a href="https://wa.me/254720600635" style="color:inherit; text-decoration:underline;">+254 720 600635</a></span></li>
+        <li><span class="k">Payment</span><span>M-Pesa on +254 720 600635 <button class="copy-btn" id="copyNum" type="button">Copy number</button></span></li>
         <li><span class="k">Phone</span><span><a href="tel:+254720600635" style="color:inherit; text-decoration:underline;">+254 720 600635</a></span></li>
       </ul>
+      <p class="hours-note">We take payment by M-Pesa on the same number we use on WhatsApp. Only pay after we confirm your total on WhatsApp.</p>
       <p class="hours-note">Open Monday–Saturday, 6:00 AM – 7:00 PM · Closed on Sundays</p>
       <p class="hours-note">Orders placed before 10:00 AM are delivered the same day within Kisumu Town. Later orders go out the following morning.</p>
       <p class="hours-note">Want daily price and stock updates? Send "JOIN" to our WhatsApp above to get added to our alerts list.</p>
@@ -948,6 +953,7 @@
 
     <div class="order-form">
       <h3>Quick order</h3>
+      <button class="reorder" id="reorderBtn" type="button" hidden></button>
       <div id="orderItems"></div>
       <button class="add-item" id="addItem" type="button">+ Add another item</button>
       <div class="estimate" id="estimate" aria-live="polite"></div>
@@ -956,7 +962,7 @@
       <label for="formName">Your name</label>
       <input type="text" id="formName" placeholder="e.g. Achieng Otieno" autocomplete="name">
       <button class="wa-btn" id="waBtn" type="button">Send order on WhatsApp</button>
-      <p class="form-note">The total is an estimate from our price sheet. We confirm the final amount on WhatsApp.</p>
+      <p class="form-note">The total is an estimate from our price sheet. We confirm the final amount on WhatsApp, then you pay by M-Pesa on +254 720 600635.</p>
     </div>
   </div>
 </section>
@@ -1054,6 +1060,19 @@
   const STOCK = { beef:true, liver:true, matumbo:true };
   const NAMES = { beef:'Beef', liver:'Liver', matumbo:'Matumbo' };
   window.__STOCK = STOCK;
+  window.__applyPrices = function(pr){
+    const ok = v => typeof v === 'number' && isFinite(v) && v > 0;
+    if(ok(pr.beef)) PRICES.beef.flat = pr.beef;
+    ['liver','matumbo'].forEach(k=>{
+      const o = pr[k]; if(!o) return;
+      ['retail','wholesale','mega','butcher'].forEach(t=>{ if(ok(o[t])) PRICES[k][t] = o[t]; });
+    });
+    document.querySelectorAll('[data-p]').forEach(el=>{
+      const parts = el.getAttribute('data-p').split('.');
+      const v = parts[0] === 'beef' ? PRICES.beef.flat : PRICES[parts[0]][parts[1]];
+      if(ok(v)) el.textContent = fmt(v);
+    });
+  };
   function updateBoardWarn(){
     const w = document.getElementById('boardWarn');
     if(w) w.hidden = STOCK[currentProduct] !== false;
@@ -1230,9 +1249,36 @@
     parts.push('Estimated total: ' + fmt(o.sum));
     if(area) parts.push('Delivery area: ' + area);
     parts.push('Please confirm availability, price and delivery.');
+    try{
+      localStorage.setItem('opnl_last_order', JSON.stringify({
+        rows: o.lines.map(L=>({ product:L.row.product, kg:L.row.kg })),
+        name: document.getElementById('formName').value.trim(), area: area
+      }));
+    }catch(e){}
+    if(window.__track) window.__track('order-sent');
     const url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(parts.join('\n'));
     window.open(url, '_blank');
   });
+
+  // ---- Order again: remember the last order on this phone ----
+  (function(){
+    const btn = document.getElementById('reorderBtn');
+    let last = null;
+    try{ last = JSON.parse(localStorage.getItem('opnl_last_order') || 'null'); }catch(e){}
+    if(!last || !Array.isArray(last.rows)) return;
+    const rows = last.rows.filter(r=> r && PRODUCT_LABEL[r.product] && typeof r.kg === 'number' && r.kg > 0).slice(0, MAX_ROWS);
+    if(!rows.length) return;
+    btn.textContent = '↻ Repeat my last order: ' + rows.map(r=> formatKg(r.kg) + 'kg ' + PRODUCT_LABEL[r.product]).join(', ');
+    btn.hidden = false;
+    btn.addEventListener('click', ()=>{
+      orderRows = rows.map(r=>({ product:r.product, kg:r.kg }));
+      orderTouched = true;
+      if(typeof last.name === 'string') document.getElementById('formName').value = last.name;
+      if(typeof last.area === 'string') document.getElementById('formArea').value = last.area;
+      buildRows(); renderEstimate();
+      if(window.__track) window.__track('reorder');
+    });
+  })();
 
   buildRows();
   renderEstimate();
@@ -1256,7 +1302,10 @@
       if(n){ n.textContent = msg; n.hidden = !msg; }
       var u = document.getElementById('stockUpdated'), ut = (cfg.updated || '').trim();
       if(u){ u.textContent = ut ? 'Updated ' + ut : ''; u.hidden = !ut; }
+      if(cfg.prices && window.__applyPrices) window.__applyPrices(cfg.prices);
       if(window.__refreshStock) window.__refreshStock();
+      var gc = ((cfg.analytics || {}).goatcounter || '').trim();
+      if(gc && /^[a-z0-9-]+$/i.test(gc) && window.__loadAnalytics) window.__loadAnalytics(gc);
     })
     .catch(function(){});
   var NAMES_ = { beef:'Beef', liver:'Liver', matumbo:'Matumbo' };
@@ -1280,6 +1329,44 @@
     if(el) el.hidden = !on;
     document.documentElement.classList.toggle('has-ny', on);
   }catch(e){}
+})();
+</script>
+<script>
+(function(){
+  var b = document.getElementById('copyNum'); if(!b) return;
+  b.addEventListener('click', function(){
+    var n = '0720600635';
+    function done(){ var t = b.textContent; b.textContent = 'Copied ✓'; setTimeout(function(){ b.textContent = 'Copy number'; }, 1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(n).then(done, fallback); } else fallback();
+    function fallback(){
+      try{ var t = document.createElement('textarea'); t.value = n; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }catch(e){}
+    }
+  });
+})();
+</script>
+<script>
+// Optional visitor counts (GoatCounter: free, no cookies). Switched on by adding your code in settings.json.
+(function(){
+  var queue = [], ready = false;
+  function send(n){ try{ window.goatcounter.count({ path:n, title:n, event:true }); }catch(e){} }
+  window.__track = function(name){ if(ready) send(name); else queue.push(name); };
+  window.__loadAnalytics = function(code){
+    if(document.getElementById('gc-script')) return;
+    var sc = document.createElement('script');
+    sc.id = 'gc-script'; sc.async = true;
+    sc.setAttribute('data-goatcounter', 'https://' + code + '.goatcounter.com/count');
+    sc.src = 'https://gc.zgo.at/count.js';
+    sc.onload = function(){ ready = true; queue.splice(0).forEach(send); };
+    document.head.appendChild(sc);
+  };
+  document.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a,button') : null; if(!a) return;
+    var h = a.getAttribute('href') || '';
+    if(h.indexOf('tel:') === 0) window.__track('tap-call');
+    else if(h.indexOf('wa.me') > -1) window.__track('tap-whatsapp');
+    else if(a.id === 'copyNum') window.__track('copy-payment-number');
+    else if(a.id === 'boardCta') window.__track('calculator-order');
+  }, true);
 })();
 </script>
 </body>
